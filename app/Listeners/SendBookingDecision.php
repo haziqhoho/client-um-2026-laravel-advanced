@@ -13,7 +13,7 @@ class SendBookingDecision implements ShouldQueue
 {
     public function handle(BookingStatusChanged $event): void
     {
-        if ($event->status === BookingStatus::Cancelled) {
+        if (! in_array($event->status, [BookingStatus::Approved, BookingStatus::Rejected], true)) {
             return;
         }
 

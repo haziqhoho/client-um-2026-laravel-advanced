@@ -63,6 +63,11 @@ class Facility extends Model
             && $end->format('H:i:s') <= $this->closes_at;
     }
 
+    public function holidayOn(CarbonInterface $day): ?PublicHoliday
+    {
+        return PublicHoliday::where('date', $day->toDateString())->first();
+    }
+
     public function hours(): string
     {
         return substr($this->opens_at, 0, 5).'–'.substr($this->closes_at, 0, 5);

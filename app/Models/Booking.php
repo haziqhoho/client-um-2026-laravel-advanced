@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\DB;
  * @property int $attendees
  * @property string $status
  * @property int|null $approved_by
+ * @property CarbonImmutable|null $checked_in_at
  * @property-read Facility $facility
  * @property-read User $user
  * @property-read User|null $approver
@@ -68,6 +69,7 @@ class Booking extends Model
         return [
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
+            'checked_in_at' => 'immutable_datetime',
         ];
     }
 

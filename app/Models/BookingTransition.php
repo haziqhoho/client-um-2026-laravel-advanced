@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $to
  * @property string|null $reason
  * @property CarbonImmutable $created_at
- * @property-read User $user
+ * @property-read User|null $user
  */
 class BookingTransition extends Model
 {

@@ -26,6 +26,7 @@ class StoreBookingRequest extends FormRequest
             'ends_at' => ['required', 'date', 'after:starts_at'],
             'purpose' => ['required', 'string', 'max:255'],
             'attendees' => ['required', 'integer', 'min:1'],
+            'repeat_weeks' => ['nullable', 'integer', 'min:1', 'max:14'],
         ];
     }
 
